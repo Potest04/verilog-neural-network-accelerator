@@ -13,12 +13,14 @@ Digital Systems Hardware coursework for Aristotle University of Thessaloniki, 20
 
 ## Simulation
 
-Run these commands from the repository root with Icarus Verilog installed. The accelerator testbench looks for `rom_bytes.data` in the current directory.
+Run these commands from the repository root with the Vivado XSim tools on `PATH`. The accelerator testbench reads `rom_bytes.data` from the current directory.
 
 ```sh
-iverilog -g2012 -s calc_tb -o calc.vvp alu.v calc_enc.v calc.v calc_tb.v
-vvp calc.vvp
-
-iverilog -g2012 -s tb_nn -o nn.vvp alu.v mac_unit.v regfile.v nn.v tb_nn.v
-vvp nn.vvp
+xvlog alu.v calc_enc.v calc.v calc_tb.v mac_unit.v regfile.v nn.v tb_nn.v
+xelab calc_tb -mt off -s calc_tb_snapshot
+xsim calc_tb_snapshot -R
+xelab tb_nn -mt off -s tb_nn_snapshot
+xsim tb_nn_snapshot -R
 ```
+
+Vivado 2022.2 passed all 9 calculator cases and all 300 accelerator cases. This version uses the existing Vivado copies of `alu.v` and `nn.v`, whose coefficients match the ROM image. The original submitted Verilog files are preserved in the first commit.

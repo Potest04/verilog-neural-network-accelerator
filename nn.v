@@ -113,16 +113,16 @@ module nn(
     
     function [31:0] get_rom_data(input [4:0] addr);
         case(addr)
-            4'h02: get_rom_data = 32'd1;  
+            4'h02: get_rom_data = 32'd2;  
             4'h03: get_rom_data = 32'd1;  
-            4'h04: get_rom_data = 32'd10; 
-            4'h05: get_rom_data = 32'd5;  
-            4'h06: get_rom_data = 32'd20; 
-            4'h07: get_rom_data = 32'd5;  
-            4'h08: get_rom_data = 32'd2;  
-            4'h09: get_rom_data = 32'd2;  
-            4'h0a: get_rom_data = 32'd10; 
-            4'h0b: get_rom_data = 32'd1;  
+            4'h04: get_rom_data = 32'd6; 
+            4'h05: get_rom_data = -32'd4;  
+            4'h06: get_rom_data = 32'd5; 
+            4'h07: get_rom_data = -32'd3;  
+            4'h08: get_rom_data = 32'd8;  
+            4'h09: get_rom_data = 32'd10;  
+            4'h0a: get_rom_data = -32'd5; 
+            4'h0b: get_rom_data = 32'd2;  
             default: get_rom_data = 32'd0;
         endcase
     endfunction

@@ -81,8 +81,14 @@ module alu(
             ALU_SLL: result = op1 << op2[4:0];  
             
             ALU_SRA: result = $signed(op1) >>> op2[4:0]; 
-            ALU_SLA: result = $signed(op1) <<< op2[4:0]; 
-
+            ALU_SLA: begin
+                result = $signed(op1) <<< op2[4:0]; 
+                if (($signed(result) >>> op2[4:0]) != $signed(op1)) 
+                    ovf = 1'b1;
+                else 
+                    ovf = 1'b0;
+            end
+            
             default: result = 32'b0;
         endcase
     end

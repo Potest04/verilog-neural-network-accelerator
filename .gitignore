@@ -1,2 +1,8 @@
+/.Xil/
+/xsim.dir/
+*.jou
+*.log
+*.pb
+*.wdb
 *.vvp
 *.vcd
